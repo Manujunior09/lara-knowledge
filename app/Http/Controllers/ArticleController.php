@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Http\Requests\StoreArticleRequest;
 use App\Http\Requests\UpdateArticleRequest;
+use Illuminate\Support\Str;
 
 class ArticleController extends Controller
 {
@@ -32,7 +33,25 @@ class ArticleController extends Controller
      */
     public function store(StoreArticleRequest $request)
     {
-        //
+        // 1 . Récupération les données validées sauf l'image 
+
+        $data= $request->safe()->except(['image']);
+
+        // 2. Gestion de l'image si elle est présente
+        if ($request->hasFile('image')) {
+            // On stocke l'image dans le dossier 'articles' de 'storage/app/public'
+            $path = $request->file('image')->store('articles', 'public');
+            // On ajoute le chemin de l'image aux données à enregistrer
+            $data['image_path'] = $path;
+        }
+
+        // 3. Association de l'article à l'utilisateur authentifié
+        $article = $request->user()->articles()->create($data);
+
+        // 4. Redirection vers la liste des articles avec un message de succès
+        return redirect()->route('articles.index')->with('success', 'Article créé avec succès.');
+        
+
     }
 
     /**
