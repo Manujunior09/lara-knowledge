@@ -42,5 +42,10 @@ class Article extends Model
             }
         });
     }
+    // Utilisation du slug pour la route au lieu de l'id
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 }
  
