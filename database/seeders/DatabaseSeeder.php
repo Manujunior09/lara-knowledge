@@ -26,19 +26,17 @@ class DatabaseSeeder extends Seeder
         $admin = User::factory()->create([
             'name' => 'Admin User',
             'email' => 'admin@highfive.com',
-            'password' => bcrypt('password'), 
-            
+            'password' => bcrypt('password'),
+
         ]);
         $admin->assignRole($adminRole);
         // 3. Création d'un utilisateur standard
         $user = User::factory()->create([
             'name' => 'Alice Doe',
             'email' => 'alice@highfive.com',
-            'password' => bcrypt('password'), 
+            'password' => bcrypt('password'),
         ]);
         $user->assignRole($userRole);
 
-
     }
-
 }

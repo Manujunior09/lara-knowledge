@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //on ajoute une colonne avatar de type string qui peut être nulle 
+            // on ajoute une colonne avatar de type string qui peut être nulle
             $table->string('avatar')->nullable()->after('email');
         });
     }
